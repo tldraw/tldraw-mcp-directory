@@ -59,9 +59,12 @@ Where tldraw is listed, how to submit, and what each directory needs. Checked ag
 - The description is capped at 100 characters. The name matches the live server card (`com.tldraw/boards`).
 - Docs: https://modelcontextprotocol.io/registry/quickstart , https://modelcontextprotocol.io/registry/authentication
 
+## Decided
+
+- Canonical URL: `https://mcp.tldraw.com/mcp`.
+- License: MIT (`LICENSE`, plus `license` in every manifest).
+- Privacy policy: https://www.tldraw.com/privacy.html (`privacyPolicyUrl` in `.claude-plugin/plugin.json`).
+
 ## Open questions
 
-- Canonical URL: `https://mcp.tldraw.com/mcp` or `https://www.tldraw.com/api/app/mcp`? Both are live. This repo uses the first.
 - Existing listings (the MCP App in Cursor, Claude and the MCP Registry; the Codex plugin in ChatGPT): update them in place, or replace them? See the migration plan on the MCP Ouroboros board.
-- License for this repo before it goes public. The Claude directory refuses a plugin without a LICENSE file or a `license` field.
-- Privacy policy URL for `privacyPolicyUrl` (the Claude directory warns without one). The only link found in the dotcom client is a Notion page.

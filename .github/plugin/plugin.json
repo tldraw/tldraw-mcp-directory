@@ -2,7 +2,17 @@
   "name": "tldraw",
   "description": "Search, read, screenshot and edit your tldraw.com boards from your AI agent.",
   "version": "0.1.0",
-  "author": { "name": "tldraw", "url": "https://tldraw.com" },
+  "author": {
+    "name": "tldraw",
+    "url": "https://tldraw.com"
+  },
   "homepage": "https://github.com/tldraw/tldraw-mcp-directory",
-  "keywords": ["tldraw", "whiteboard", "canvas", "diagram", "mcp"]
+  "license": "MIT",
+  "keywords": [
+    "tldraw",
+    "whiteboard",
+    "canvas",
+    "diagram",
+    "mcp"
+  ]
 }

@@ -70,3 +70,7 @@ The repo root is the plugin, as in [`figma/mcp-server-guide`](https://github.com
 
 - **Server behaviour:** deploy the worker. Nothing here changes.
 - **Endpoint URL, skill or manifests:** edit here, then bump `version` in **every** manifest together, and resubmit where a host reviews updates (see [docs/submissions.md](docs/submissions.md)).
+
+## Legal
+
+[MIT](LICENSE) · [Privacy policy](https://www.tldraw.com/privacy.html)

@@ -3,11 +3,21 @@
   "displayName": "tldraw",
   "version": "0.1.0",
   "description": "Search, read, screenshot and edit your tldraw.com boards from your AI agent.",
-  "author": { "name": "tldraw", "url": "https://tldraw.com" },
+  "author": {
+    "name": "tldraw",
+    "url": "https://tldraw.com"
+  },
   "logo": "./assets/logo.svg",
   "homepage": "https://github.com/tldraw/tldraw-mcp-directory",
   "repository": "https://github.com/tldraw/tldraw-mcp-directory",
-  "keywords": ["tldraw", "whiteboard", "canvas", "diagram", "mcp"],
+  "license": "MIT",
+  "keywords": [
+    "tldraw",
+    "whiteboard",
+    "canvas",
+    "diagram",
+    "mcp"
+  ],
   "category": "Productivity",
   "mcpServers": "./.antigravity-plugin/mcp_config.json",
   "suggestedPrompts": [

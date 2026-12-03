@@ -63,4 +63,5 @@ Where tldraw is listed, how to submit, and what each directory needs. Checked ag
 
 - Canonical URL: `https://mcp.tldraw.com/mcp` or `https://www.tldraw.com/api/app/mcp`? Both are live. This repo uses the first.
 - Existing listings (the MCP App in Cursor, Claude and the MCP Registry; the Codex plugin in ChatGPT): update them in place, or replace them? See the migration plan on the MCP Ouroboros board.
-- License for this repo before it goes public.
+- License for this repo before it goes public. The Claude directory refuses a plugin without a LICENSE file or a `license` field.
+- Privacy policy URL for `privacyPolicyUrl` (the Claude directory warns without one). The only link found in the dotcom client is a Notion page.

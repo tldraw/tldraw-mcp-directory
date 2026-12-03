@@ -1,6 +1,10 @@
 {
   "name": "tldraw",
-  "owner": { "name": "tldraw", "url": "https://tldraw.com" },
+  "owner": {
+    "name": "tldraw",
+    "url": "https://tldraw.com"
+  },
+  "description": "Official tldraw plugins: the tldraw MCP server and skill.",
   "plugins": [
     {
       "name": "tldraw",

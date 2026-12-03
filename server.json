@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.tldraw/boards",
+  "title": "tldraw boards",
+  "description": "Search, inspect and screenshot the tldraw.com boards you have access to.",
+  "repository": {
+    "url": "https://github.com/tldraw/tldraw-mcp-directory",
+    "source": "github"
+  },
+  "websiteUrl": "https://tldraw.dev",
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.tldraw.com/mcp"
+    }
+  ]
+}

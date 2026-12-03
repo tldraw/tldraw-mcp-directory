@@ -1,4 +1,5 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "tldraw",
   "displayName": "tldraw",
   "version": "0.1.0",
@@ -7,7 +8,7 @@
     "name": "tldraw",
     "url": "https://tldraw.com"
   },
-  "logo": "./assets/logo.svg",
+  "logo": "assets/logo.svg",
   "homepage": "https://github.com/tldraw/tldraw-mcp-directory",
   "repository": "https://github.com/tldraw/tldraw-mcp-directory",
   "license": "MIT",
@@ -18,8 +19,6 @@
     "diagram",
     "mcp"
   ],
-  "category": "Productivity",
-  "mcpServers": "./.antigravity-plugin/mcp_config.json",
   "suggestedPrompts": [
     "Find my tldraw board about onboarding and summarise it",
     "Screenshot the flowchart on this tldraw board",

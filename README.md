@@ -35,11 +35,19 @@ To test locally: clone into `~/.cursor/plugins/local/tldraw` and reload.
 
 ### Google Antigravity
 
-Add the plugin from this repo's GitHub URL, or add the server manually with `serverUrl: https://mcp.tldraw.com/mcp`.
+```sh
+agy plugin install https://github.com/tldraw/tldraw-mcp-directory
+```
 
-### GitHub Copilot / VS Code
+Once listed: `agy plugin install tldraw@antigravity-plugins-partners`, or Customizations → Marketplace.
 
-Add `https://mcp.tldraw.com/mcp` as an HTTP MCP server. The plugin is listed through `.github/plugin/plugin.json` once published.
+### GitHub Copilot (CLI and VS Code)
+
+```sh
+copilot plugin install tldraw/tldraw-mcp-directory
+```
+
+In VS Code: run "Chat: Install Plugin from Source" and enter `tldraw/tldraw-mcp-directory`. Plugins installed by the CLI also show up in VS Code.
 
 ### Kiro
 
@@ -57,11 +65,10 @@ The repo root is the plugin, as in [`figma/mcp-server-guide`](https://github.com
 
 | File | Read by |
 |---|---|
-| `plugin.json`, `mcp.json` | [Agent Plugins](https://agent-plugins.org) 1.0 standard: ChatGPT/Codex, Cursor, Kiro |
-| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code and the Claude directory (the repo is its own marketplace, `source: "./"`) |
+| `plugin.json`, `mcp.json` | [Agent Plugins](https://agent-plugins.org) 1.0 standard: ChatGPT/Codex, Cursor, GitHub Copilot (CLI and VS Code), Kiro |
+| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code and the Claude directory (the repo is its own marketplace, `source: "./"`). Copilot also reads this marketplace file |
 | `.cursor-plugin/plugin.json` | Cursor (also reads `plugin.json`; adds logo, skills and MCP paths) |
-| `.antigravity-plugin/plugin.json`, `.antigravity-plugin/mcp_config.json` | Google Antigravity (replaced Gemini CLI on 18 Jun 2026) |
-| `.github/plugin/plugin.json` | GitHub Copilot |
+| `.antigravity-plugin/plugin.json`, `mcp_config.json` | Google Antigravity (replaced Gemini CLI on 18 Jun 2026). Its manifest lives in `.antigravity-plugin/`, but its MCP config must sit at the root |
 | `server.json` | [MCP Registry](https://registry.modelcontextprotocol.io) (`com.tldraw/boards`), which feeds VS Code's gallery |
 | `skills/tldraw/SKILL.md` | Every host that supports Agent Skills |
 | `assets/logo.svg` | Cursor, Antigravity, directory listings |

@@ -7,8 +7,8 @@ Where tldraw is listed, how to submit, and what each directory needs. Checked ag
 | Claude (connector + plugin, incl. `claude-plugins-official`) | https://claude.ai/directory/manage | ☐ not submitted |
 | ChatGPT / Codex | https://platform.openai.com/plugins | ☐ not submitted |
 | Cursor | https://cursor.com/marketplace/publish | ☐ not submitted |
-| Google Antigravity | unknown: no official docs found | ☐ |
-| GitHub Copilot | unknown: Figma is listed via awesome-copilot | ☐ |
+| Google Antigravity | [Partner intake form](https://forms.gle/2EX5RFYPoJe1UgxR9) | ☐ not submitted |
+| GitHub Copilot | [awesome-copilot](https://github.com/github/awesome-copilot) "external plugin" issue form | ☐ not submitted |
 | Kiro | https://kiro.dev/registry/submit/ | ☐ not submitted |
 | MCP Registry (VS Code gallery) | `mcp-publisher publish` | ☐ not published |
 
@@ -41,11 +41,20 @@ Where tldraw is listed, how to submit, and what each directory needs. Checked ag
 ## Google Antigravity
 
 - Antigravity CLI replaced Gemini CLI for unpaid-tier and Google One users on 18 Jun 2026, so this repo ships no `gemini-extension.json`.
-- No official plugin docs were found. `.antigravity-plugin/` copies the shape Figma ships (`serverUrl` in `mcp_config.json`). **Verify before submitting.**
+- The manifest is `.antigravity-plugin/plugin.json` (schema `https://antigravity.google/schemas/v1/plugin.json`). It's closed: there are **no** `mcpServers` or `category` fields, despite what Figma's copy has.
+- MCP servers go only in `mcp_config.json` at the **plugin root**. Antigravity ignores `.mcp.json` and `mcp.json`. Server keys run as `tldraw_tldraw`.
+- Listing requirements: `agy plugin validate --strict` passes with no unresolved warnings on Antigravity's own files. Warnings about other hosts' files are expected and don't block packaging. The manifest needs `name`, `displayName`, `description`, `version`, `logo`, `suggestedPrompts` and `author`, plus a README and a bundled logo.
+- Submit through the partner intake form. Listings appear in `antigravity-plugins-partners` (Marketplace launched 29 Oct 2026).
+- **OAuth:** Clerk advertises CIMD (`client_id_metadata_document_supported: true`) and has no DCR endpoint.
+  - Local app, CLI and IDE (2.6.0 or later) use CIMD. Antigravity's CIMD client may need allowing in Clerk if pre-registered clients are enforced.
+  - **Remote Agents** don't use CIMD. They need either DCR or a pre-registered public client: put `oauth.clientId` in `mcp_config.json` and register `https://antigravity.google/oauth-callback` and `https://antigravity.google.com/oauth/callback`.
+- Docs: https://antigravity.google/docs/build-plugins , https://antigravity.google/docs/mcp
 
 ## GitHub Copilot
 
-- `.github/plugin/plugin.json` copies the shape Figma ships. No GitHub docs were reached. **Verify before submitting.**
+- The Copilot CLI and VS Code read the root Agent Plugins `plugin.json` + `mcp.json` + `skills/`, and that takes precedence over `.github/plugin/plugin.json`. So this repo ships no Copilot-specific manifest.
+- awesome-copilot is the default marketplace and can't be removed. To get listed from our own repo, file its "external plugin" issue form. It needs a **public** repo and a tag `ref` or full `sha`, so cut a git tag per release. Maintainers update `plugins/external.json`; don't PR it yourself.
+- Docs: https://docs.github.com/en/copilot/reference/plugin-and-marketplace-reference , https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference
 
 ## Kiro
 

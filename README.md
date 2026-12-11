@@ -1,6 +1,6 @@
 # tldraw MCP directory
 
-This repo is how agents install tldraw. It holds the plugin manifests, the agent skill and the install docs for the hosted tldraw MCP server, in the format each AI host expects. It contains no server code. The server lives in [`tldraw/tldraw`](https://github.com/tldraw/tldraw) (`apps/dotcom/sync-worker`).
+This repo is how agents install tldraw. It holds the plugin manifests, the agent skill and the install docs for the hosted tldraw MCP server, in the format each AI host expects. It contains no server code. The server is the tldraw MCP app worker in `tldraw/tldraw-internal` (`apps/public/mcp-app`), which serves the board view to hosts that can show it and plain board tools to the rest. Board tools are backed by tldraw.com's sync worker (`public/apps/dotcom/sync-worker`).
 
 > **Status:** private while we test. It will be made public before directory submissions, since Cursor and Kiro require an open repo.
 
@@ -75,7 +75,8 @@ The repo root is the plugin, as in [`figma/mcp-server-guide`](https://github.com
 
 ## Changing things
 
-- **Server behaviour:** deploy the worker. Nothing here changes.
+- **Server behaviour:** deploy the MCP app worker (`apps/public/mcp-app` in `tldraw/tldraw-internal`), or the sync worker for changes to the board tools themselves. Nothing here changes.
+- **Skill:** `skills/tldraw/SKILL.md` covers both modes, board view and plain tools. Keep it in step with the MCP app plugin's own skill (`apps/public/mcp-app/plugin/skills/tldraw`), which only covers the view.
 - **Endpoint URL, skill or manifests:** edit here, then bump `version` in **every** manifest together, and resubmit where a host reviews updates (see [docs/submissions.md](docs/submissions.md)).
 
 ## Legal

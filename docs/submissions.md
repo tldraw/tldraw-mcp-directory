@@ -74,6 +74,9 @@ Where tldraw is listed, how to submit, and what each directory needs. Checked ag
 - License: MIT (`LICENSE`, plus `license` in every manifest).
 - Privacy policy: https://www.tldraw.com/privacy.html (`privacyPolicyUrl` in `.claude-plugin/plugin.json`).
 
+- Existing listings: once the MCP app serves `mcp.tldraw.com/mcp`, the ChatGPT app is registered again against that URL (a new app id in the MCP app plugin's `.app.json`). The old `/app` and `/codex-plugin` mounts and `codex-app*.tldraw.xyz` stay routed until their traffic reaches zero.
+- Timing: keep this repo private and submit nowhere until `mcp.tldraw.com/mcp` is served by the MCP app. Until then it serves plain board tools only, with no board view.
+
 ## Open questions
 
-- Existing listings (the MCP App in Cursor, Claude and the MCP Registry; the Codex plugin in ChatGPT): update them in place, or replace them? See the migration plan on the MCP Ouroboros board.
+- `codex plugin marketplace add tldraw/tldraw-mcp-directory`: this repo has no `.agents/plugins/marketplace.json` or `.codex-plugin/plugin.json`, which the MCP app plugin ships for Codex. Test the install before relying on the root `plugin.json`.

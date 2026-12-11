@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "tldraw",
   "displayName": "tldraw",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Search, read, screenshot and edit your tldraw.com boards from your AI agent.",
   "author": {
     "name": "tldraw",

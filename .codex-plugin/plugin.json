@@ -1,0 +1,43 @@
+{
+  "name": "tldraw",
+  "version": "1.2.0",
+  "description": "Draw, diagram, read and edit your tldraw.com boards from your AI agent.",
+  "author": {
+    "name": "tldraw",
+    "url": "https://tldraw.com"
+  },
+  "homepage": "https://github.com/tldraw/tldraw-mcp-directory",
+  "repository": "https://github.com/tldraw/tldraw-mcp-directory",
+  "license": "MIT",
+  "keywords": [
+    "tldraw",
+    "whiteboard",
+    "canvas",
+    "diagram",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "tldraw",
+    "shortDescription": "Draw and diagram with your agent",
+    "longDescription": "Bring an infinite canvas into Codex and ChatGPT. You and your agent can work together to draw, diagram, annotate, and iterate on your tldraw.com files. Draw sketches and have Codex turn them into functional code. Have ChatGPT diagram complex topics onto the canvas for you to review. Collaborate to design and annotate wireframes and screenshots for an app you're working on.",
+    "developerName": "tldraw",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://tldraw.com",
+    "privacyPolicyURL": "https://www.tldraw.com/privacy.html",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg",
+    "defaultPrompt": [
+      "draw a sequence diagram of what happens when a user logs in",
+      "wireframe a login screen for a mobile app",
+      "build a reference board of Art Deco poster designs"
+    ],
+    "brandColor": "#4465e9"
+  }
+}

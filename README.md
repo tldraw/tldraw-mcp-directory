@@ -1,8 +1,8 @@
 # tldraw MCP directory
 
-This repo is how agents install tldraw. It holds the plugin manifests, the agent skill and the install docs for the hosted tldraw MCP server, in the format each AI host expects. It contains no server code. The server lives in [`tldraw/tldraw`](https://github.com/tldraw/tldraw) (`apps/dotcom/sync-worker`).
+Connect your AI agent to your tldraw.com boards. In chats that can show interactive views, your agent opens a board in the thread and draws on it live. In a terminal or CLI, it reads and edits the board you have open in your browser.
 
-> **Status:** private while we test. It will be made public before directory submissions, since Cursor and Kiro require an open repo.
+This repo holds the plugin manifests, the agent skill and install instructions for the hosted tldraw MCP server, in the format each AI host expects.
 
 **MCP endpoint:** `https://mcp.tldraw.com/mcp` (streamable HTTP, OAuth 2.1 through tldraw.com sign-in)
 
@@ -29,17 +29,13 @@ In ChatGPT: Plugins → + → Add custom MCP server → `https://mcp.tldraw.com/
 
 ### Cursor
 
-Once the plugin is listed: `/add-plugin tldraw` in Agent chat, or Customize → find tldraw → Install.
-
-To test locally: clone into `~/.cursor/plugins/local/tldraw` and reload.
+Clone this repo into `~/.cursor/plugins/local/tldraw` and reload Cursor.
 
 ### Google Antigravity
 
 ```sh
 agy plugin install https://github.com/tldraw/tldraw-mcp-directory
 ```
-
-Once listed: `agy plugin install tldraw@antigravity-plugins-partners`, or Customizations → Marketplace.
 
 ### GitHub Copilot (CLI and VS Code)
 
@@ -61,22 +57,18 @@ Powers panel → Add Custom Power → Import from GitHub → `https://github.com
 
 ## Layout
 
-The repo root is the plugin, as in [`figma/mcp-server-guide`](https://github.com/figma/mcp-server-guide). Every host reads its own manifest from the root, and all of them share `skills/` and the endpoint.
+The repo root is the plugin. Every host reads its own manifest from the root, and all of them share `skills/` and the endpoint.
 
 | File | Read by |
 |---|---|
 | `plugin.json`, `mcp.json` | [Agent Plugins](https://agent-plugins.org) 1.0 standard: ChatGPT/Codex, Cursor, GitHub Copilot (CLI and VS Code), Kiro |
 | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code and the Claude directory (the repo is its own marketplace, `source: "./"`). Copilot also reads this marketplace file |
+| `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`, `.mcp.json` | Codex and ChatGPT (the repo is its own marketplace) |
 | `.cursor-plugin/plugin.json` | Cursor (also reads `plugin.json`; adds logo, skills and MCP paths) |
-| `.antigravity-plugin/plugin.json`, `mcp_config.json` | Google Antigravity (replaced Gemini CLI on 18 Jun 2026). Its manifest lives in `.antigravity-plugin/`, but its MCP config must sit at the root |
+| `.antigravity-plugin/plugin.json`, `mcp_config.json` | Google Antigravity. Its manifest lives in `.antigravity-plugin/`, but its MCP config must sit at the root |
 | `server.json` | [MCP Registry](https://registry.modelcontextprotocol.io) (`com.tldraw/boards`), which feeds VS Code's gallery |
 | `skills/tldraw/SKILL.md` | Every host that supports Agent Skills |
 | `assets/logo.svg` | Cursor, Antigravity, directory listings |
-
-## Changing things
-
-- **Server behaviour:** deploy the worker. Nothing here changes.
-- **Endpoint URL, skill or manifests:** edit here, then bump `version` in **every** manifest together, and resubmit where a host reviews updates (see [docs/submissions.md](docs/submissions.md)).
 
 ## Legal
 

@@ -9,7 +9,7 @@
     {
       "name": "tldraw",
       "source": "./",
-      "description": "Search, read, screenshot and edit your tldraw.com boards from your AI agent."
+      "description": "Draw, diagram, read and edit your tldraw.com boards from your AI agent."
     }
   ]
 }

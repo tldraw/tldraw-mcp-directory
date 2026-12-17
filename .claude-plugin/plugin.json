@@ -1,7 +1,7 @@
 {
   "name": "tldraw",
-  "version": "0.1.0",
-  "description": "Search, read, screenshot and edit your tldraw.com boards from your AI agent.",
+  "version": "1.2.0",
+  "description": "Draw, diagram, read and edit your tldraw.com boards from your AI agent.",
   "author": {
     "name": "tldraw",
     "url": "https://tldraw.com"

@@ -75,7 +75,7 @@ Where tldraw is listed, how to submit, and what each directory needs. Checked ag
 - Privacy policy: https://www.tldraw.com/privacy.html (`privacyPolicyUrl` in `.claude-plugin/plugin.json`).
 
 - Existing listings: once the MCP app serves `mcp.tldraw.com/mcp`, the ChatGPT app is registered again against that URL (a new app id in the MCP app plugin's `.app.json`). The old `/app` and `/codex-plugin` mounts and `codex-app*.tldraw.xyz` stay routed until their traffic reaches zero.
-- Timing: keep this repo private and submit nowhere until `mcp.tldraw.com/mcp` is served by the MCP app. Until then it serves plain board tools only, with no board view.
+- Timing: `mcp.tldraw.com/mcp` is served by the MCP app (board view and board tools), so submissions can go ahead once this repo is public.
 
 ## Open questions
 

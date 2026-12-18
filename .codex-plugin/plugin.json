@@ -20,7 +20,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "tldraw",
-    "shortDescription": "Draw and diagram with your agent",
+    "shortDescription": "Draw and diagram with agents",
     "longDescription": "Bring an infinite canvas into Codex and ChatGPT. You and your agent can work together to draw, diagram, annotate, and iterate on your tldraw.com files. Draw sketches and have Codex turn them into functional code. Have ChatGPT diagram complex topics onto the canvas for you to review. Collaborate to design and annotate wireframes and screenshots for an app you're working on.",
     "developerName": "tldraw",
     "category": "Productivity",
@@ -30,7 +30,9 @@
       "Write"
     ],
     "websiteURL": "https://tldraw.com",
+    "supportURL": "https://tldraw.notion.site/support",
     "privacyPolicyURL": "https://www.tldraw.com/privacy.html",
+    "termsOfServiceURL": "https://tldraw.notion.site/terms-of-service",
     "composerIcon": "./assets/logo.svg",
     "logo": "./assets/logo.svg",
     "defaultPrompt": [

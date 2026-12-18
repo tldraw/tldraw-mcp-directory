@@ -2,7 +2,7 @@
 
 Connect your AI agent to your tldraw.com boards. In chats that can show interactive views, your agent opens a board in the thread and draws on it live. In a terminal or CLI, it reads and edits the board you have open in your browser.
 
-This repo holds the plugin manifests, the agent skill and install instructions for the hosted tldraw MCP server, in the format each AI host expects.
+To add the tldraw MCP server to your AI tool, find it below and follow its steps.
 
 **MCP endpoint:** `https://mcp.tldraw.com/mcp` (streamable HTTP, OAuth 2.1 through tldraw.com sign-in)
 
@@ -19,35 +19,55 @@ claude plugin install tldraw@tldraw
 
 Settings → Connectors → Add custom connector → `https://mcp.tldraw.com/mcp`
 
-### ChatGPT / Codex
+### Codex (CLI and app)
 
 ```sh
 codex plugin marketplace add tldraw/tldraw-mcp-directory
 ```
 
-In ChatGPT: Plugins → + → Add custom MCP server → `https://mcp.tldraw.com/mcp`
+Then install the tldraw plugin from the marketplace.
 
-### Cursor
+### ChatGPT
 
-Clone this repo into `~/.cursor/plugins/local/tldraw` and reload Cursor.
+Install the [tldraw plugin for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ab242dbeb5c8191ba5277534ef0c570?open_in_app).
 
-### Google Antigravity
+To add the MCP server directly instead: Plugins → + → Add custom MCP server → `https://mcp.tldraw.com/mcp`
+
+### Antigravity CLI
 
 ```sh
 agy plugin install https://github.com/tldraw/tldraw-mcp-directory
 ```
 
-### GitHub Copilot (CLI and VS Code)
+### Antigravity desktop
+
+Add this to `~/.gemini/config/mcp_config.json`:
+
+```json
+{ "mcpServers": { "tldraw": { "serverUrl": "https://mcp.tldraw.com/mcp" } } }
+```
+
+Then open Customizations, go to Installed, and authenticate tldraw.
+
+### VS Code
+
+Run "Chat: Install Plugin from Source" from the command palette and enter `tldraw/tldraw-mcp-directory`.
+
+To add the MCP server directly instead:
+
+```sh
+code --add-mcp '{"name":"tldraw","type":"http","url":"https://mcp.tldraw.com/mcp"}'
+```
+
+VS Code asks you to sign in the first time it starts the server.
+
+### GitHub Copilot CLI
 
 ```sh
 copilot plugin install tldraw/tldraw-mcp-directory
 ```
 
-In VS Code: run "Chat: Install Plugin from Source" and enter `tldraw/tldraw-mcp-directory`. Plugins installed by the CLI also show up in VS Code.
-
-### Kiro
-
-Powers panel → Add Custom Power → Import from GitHub → `https://github.com/tldraw/tldraw-mcp-directory`
+Plugins installed by the CLI also show up in VS Code.
 
 ### Any other MCP client
 
@@ -55,26 +75,6 @@ Powers panel → Add Custom Power → Import from GitHub → `https://github.com
 { "mcpServers": { "tldraw": { "type": "http", "url": "https://mcp.tldraw.com/mcp" } } }
 ```
 
-## Layout
-
-The repo root is the plugin. Every host reads its own manifest from the root, and all of them share `skills/` and the endpoint.
-
-| File | Read by |
-|---|---|
-| `plugin.json`, `mcp.json` | [Agent Plugins](https://agent-plugins.org) 1.0 standard: ChatGPT/Codex, Cursor, GitHub Copilot (CLI and VS Code), Kiro |
-| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code and the Claude directory (the repo is its own marketplace, `source: "./"`). Copilot also reads this marketplace file |
-| `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`, `.mcp.json` | Codex and ChatGPT (the repo is its own marketplace) |
-| `.cursor-plugin/plugin.json` | Cursor (also reads `plugin.json`; adds logo, skills and MCP paths) |
-| `.antigravity-plugin/plugin.json`, `mcp_config.json` | Google Antigravity. Its manifest lives in `.antigravity-plugin/`, but its MCP config must sit at the root |
-| `server.json` | [MCP Registry](https://registry.modelcontextprotocol.io) (`com.tldraw/boards`), which feeds VS Code's gallery |
-| `skills/tldraw/SKILL.md` | Every host that supports Agent Skills |
-| `assets/logo.svg` | Cursor, Antigravity, directory listings |
-
 ## Support and legal
 
-Use these URLs in every host's listing. Set them in the manifest where the host has a field for them (`.codex-plugin/plugin.json` does), and in the host's submission form otherwise.
-
-- Support: https://tldraw.notion.site/support
-- Terms of service: https://tldraw.notion.site/terms-of-service
-- Privacy policy: https://www.tldraw.com/privacy.html
-- License: [MIT](LICENSE)
+[MIT](LICENSE) · [Support](https://tldraw.notion.site/support) · [Terms of service](https://tldraw.notion.site/terms-of-service) · [Privacy policy](https://www.tldraw.com/privacy.html)

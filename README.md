@@ -19,13 +19,19 @@ claude plugin install tldraw@tldraw
 
 Settings → Connectors → Add custom connector → `https://mcp.tldraw.com/mcp`
 
-### ChatGPT / Codex
+### Codex (CLI and app)
 
 ```sh
 codex plugin marketplace add tldraw/tldraw-mcp-directory
 ```
 
-In ChatGPT: Plugins → + → Add custom MCP server → `https://mcp.tldraw.com/mcp`
+Then install the tldraw plugin from the marketplace.
+
+### ChatGPT
+
+Install the [tldraw plugin for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ab242dbeb5c8191ba5277534ef0c570?open_in_app).
+
+To add the MCP server directly instead: Plugins → + → Add custom MCP server → `https://mcp.tldraw.com/mcp`
 
 ### Cursor
 

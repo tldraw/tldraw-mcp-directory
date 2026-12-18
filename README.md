@@ -33,27 +33,31 @@ Install the [tldraw plugin for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_
 
 To add the MCP server directly instead: Plugins → + → Add custom MCP server → `https://mcp.tldraw.com/mcp`
 
-### Cursor
-
-Clone this repo into `~/.cursor/plugins/local/tldraw` and reload Cursor.
-
 ### Google Antigravity
 
 ```sh
 agy plugin install https://github.com/tldraw/tldraw-mcp-directory
 ```
 
-### GitHub Copilot (CLI and VS Code)
+### VS Code
+
+Run "Chat: Install Plugin from Source" from the command palette and enter `tldraw/tldraw-mcp-directory`.
+
+To add the MCP server directly instead:
+
+```sh
+code --add-mcp '{"name":"tldraw","type":"http","url":"https://mcp.tldraw.com/mcp"}'
+```
+
+VS Code asks you to sign in the first time it starts the server.
+
+### GitHub Copilot CLI
 
 ```sh
 copilot plugin install tldraw/tldraw-mcp-directory
 ```
 
-In VS Code: run "Chat: Install Plugin from Source" and enter `tldraw/tldraw-mcp-directory`. Plugins installed by the CLI also show up in VS Code.
-
-### Kiro
-
-Powers panel → Add Custom Power → Import from GitHub → `https://github.com/tldraw/tldraw-mcp-directory`
+Plugins installed by the CLI also show up in VS Code.
 
 ### Any other MCP client
 

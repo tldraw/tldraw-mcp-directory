@@ -13,23 +13,21 @@ To start a new board, call `create_board` with a name, and the workspace if the 
 
 To rename a board, call `rename_board` with its `boardId` and the new name. Only rename when the user asks. Only members of the workspace that owns a board can rename it; a board shared by link cannot be renamed, so tell the user why.
 
-How you work on a board depends on whether this chat can show interactive views. If you're unsure, the tools will tell you.
+How you work on a board depends on whether this chat can show interactive views. You can't tell from inside the chat, so always call the open tool, even if you think you're in a terminal: its reply says which path you're on.
 
 ## In a chat that can show interactive views
 
 You draw by writing JavaScript that runs against a real tldraw editor. For a flowchart, sequence diagram, state machine, or mindmap, that JavaScript can be one call: write the diagram as mermaid and draw it with the `helpers.createMermaidDiagram` editor helper (see Diagrams from mermaid).
 
-Open the board with `open_tldraw_board_in_thread`, passing its `boardId` (or `tldraw://board/<id>` link) and name, before writing drawing code. It opens in an interactive view in the thread; then call `exec` to draw on it. `exec` waits for the view to connect, so call it right after opening. The user can browse their boards from the tldraw entry in the global sidebar or thread side panel (`open_tldraw_home`).
+Open the board with `open_tldraw_board_in_thread`, passing its `boardId` (or `tldraw://board/<id>` link) and name, before writing drawing code. It opens in an interactive view in the thread; then call `exec` to draw on it. `exec` waits for the view to connect, so call it right after opening. If the open reply asks you to, call `confirm_tldraw_view` first, before you tell the user anything. The user can browse their boards from the tldraw entry in the global sidebar or thread side panel (`open_tldraw_home`).
 
 Use the tldraw tools yourself, in the main thread; do not hand the drawing to a sub-agent. Some hosts don't let a view a sub-agent opened reach this server, so the board never loads.
 
 Pass the board's `boardId` to every `exec` and `screenshot` call; `open_tldraw_board_in_thread` returns it, and the model context lists each open board. Do not reopen the board for each edit. If `exec` reports that the board is not open, use `list_open_boards`, or open it with `open_tldraw_board_in_thread`; do not claim the drawing was made.
 
-## In a terminal or CLI
+## When the chat can't show the board
 
-Where tools can't open an interactive view for the user, don't call `open_tldraw_home`, `open_tldraw_board_in_thread` or `search`. Call `exec` and `screenshot` only on a board that `list_open_boards` shows open in an interactive view elsewhere.
-
-Otherwise give the user the board's tldraw.com link and ask them to open it in their browser, then work through their tab. Drill down from coarse to fine; don't fetch every shape up front.
+If the open tool says this chat can't show the board, give the user the link it returns (don't write one yourself) and ask them to open it in their browser, then work through their tab. Call `exec` and `screenshot` only on a board that `list_open_boards` shows open in an interactive view elsewhere. Drill down from coarse to fine; don't fetch every shape up front.
 
 1. `get_board_info`: the board's pages, and the people you can @mention.
 2. `get_page_info`: a page's clusters (shapes grouped by nearness, containment and the arrows between them), with their bounds.
@@ -52,12 +50,13 @@ These work whether or not the board is open:
 ## Tools
 
 - `search` — query the installed SDK's API documentation with JavaScript. Use `spec.members` (names, signatures, descriptions, categories, examples), `spec.types.shapes` (shape types and props), and `spec.helpers`. Return only the relevant entries, e.g. `return spec.members.filter(m => /createShape|alignShapes/.test(m.name))`.
+- `list_workspaces` — list the workspaces the user belongs to, for `create_board`.
 - `search_boards` — find the user's tldraw.com boards by name; returns IDs for `open_tldraw_board_in_thread`.
 - `create_board` — create a new, empty tldraw.com board in the user's personal workspace or a named workspace; returns its `boardId` for `open_tldraw_board_in_thread`.
 - `rename_board` — rename a tldraw.com board, by `boardId`; returns the new and previous names.
 - `read_page_comments` — list the comment threads on one page of a board, by `boardId` (see Comments).
 - `write_comment` — post a comment on a board: a reply in a thread, or a new thread on a shape or at a point (see Comments).
-- `exec` — run JavaScript against an open board, named by `boardId`, with the full `editor` API and `helpers`, whose functions are not globals (call `helpers.createShapeId(…)` or destructure them first): `createShapeId`, `toRichText`, `createArrowBetweenShapes(fromId, toId, { text?, bend? })`, which binds an arrow to two shapes so it follows them, `addImage(url, { x?, y?, w?, h?, id? })`, which puts an image from the web on the board (see Images), `createMermaidDiagram(source, options?)`, which draws a mermaid diagram as editable shapes (see Diagrams from mermaid), and the fallback comment helpers `getComments` and `addComment` (see Comments). Return a small JSON value to inspect the board. The result includes the board ID, return value, and record-change counts. Document edits commit together as one undo step. Errors discard the proposed edit, as does a change made meanwhile to anything the edit touches; reread the board before retrying a conflict.
+- `exec` — run JavaScript against an open board, named by `boardId`, with the full `editor` API and `helpers`, whose functions are not globals (call `helpers.createShapeId(…)` or destructure them first): `createShapeId`, `toRichText`, `createArrowBetweenShapes(fromId, toId, { text?, bend? })`, which binds an arrow to two shapes so it follows them, `addImage(url, { x?, y?, w?, h?, id? })`, which puts an image from the web on the board (see Images), and `createMermaidDiagram(source, options?)`, which draws a mermaid diagram as editable shapes (see Diagrams from mermaid). `exec` cannot write comments; use `write_comment`. Return a small JSON value to inspect the board. The result includes the board ID, return value, and record-change counts. Document edits commit together as one undo step. Errors discard the proposed edit, as does a change made meanwhile to anything the edit touches; reread the board before retrying a conflict.
 - `screenshot` — explicitly inspect a board's page, viewport, or selection. To look closer at one area, pass `scope: 'bounds'` with `bounds` in page coordinates; each result gives the page area it covers. No screenshots are taken automatically. Use this when visual inspection is needed.
 
 Await all asynchronous work in `exec`. Do not retain editor references, schedule work after returning, access browser globals, or perform external side effects. The temporary editor protects document edits, not network or browser side effects. Use `signal` to cooperate with cancellation. Prefer short, bounded operations. User-facing dialogs, undo history, and DOM-dependent operations belong in the app UI, not in scripts.
@@ -113,13 +112,6 @@ write_comment({ boardId, threadId: 'comment-thread:…', text: 'I widened both b
 ```
 
 Comment only when the user asks you to, or to answer a thread you acted on. A comment is visible to everyone on the board, and undoing an edit leaves it in place, so post it once the edit has landed. When the model context says the user mentioned you in a comment, it names the thread: reply there with `threadId`. `write_comment` refuses when the account cannot comment on the board, as on a view-only board; tell the user. Resolving, editing and deleting comments are for the user to do.
-
-Use the `exec` helpers only when `read_page_comments` and `write_comment` are missing from your tools or the host refuses them. The helpers need the board to be open.
-
-- `helpers.getComments()` returns the current page's threads, oldest first, resolved ones included (pass `{ pageId }` for another page). `position` is the pin's page point (a shape anchor's own `x`, `y` are 0–1 within the shape).
-- `helpers.addComment(text, target)` posts as the signed-in user and opens the comment with an italic line saying an agent sent it. `{ threadId }` replies in an open thread; `{ shapeId }` starts a thread on a shape, and adding page coordinates `x`, `y` pins that spot on it; `{ x, y }` starts one at a page point. It returns `{ threadId, commentId }`.
-
-Call `addComment` in its own `exec` call, after the one that makes the edit: when it throws, the whole script's edit is discarded with it. It throws when this connection cannot post comments (its link to tldraw.com is not signed in, or the account has not loaded); tell the user. `exec` adds comments only through `addComment` and refuses to change or remove comment records. Like every `exec`, `getComments` does not run on a view-only board.
 
 ## Shape format
 

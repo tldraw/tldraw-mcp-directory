@@ -2,7 +2,7 @@
 
 Connect your AI agent to your tldraw.com boards. In chats that can show interactive views, your agent opens a board in the thread and draws on it live. In a terminal or CLI, it reads and edits the board you have open in your browser.
 
-This repo holds the plugin manifests, the agent skill and install instructions for the hosted tldraw MCP server, in the format each AI host expects.
+To add the tldraw MCP server to your AI tool, find it below and follow its steps.
 
 **MCP endpoint:** `https://mcp.tldraw.com/mcp` (streamable HTTP, OAuth 2.1 through tldraw.com sign-in)
 

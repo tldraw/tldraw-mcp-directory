@@ -33,11 +33,21 @@ Install the [tldraw plugin for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_
 
 To add the MCP server directly instead: Plugins → + → Add custom MCP server → `https://mcp.tldraw.com/mcp`
 
-### Google Antigravity
+### Antigravity CLI
 
 ```sh
 agy plugin install https://github.com/tldraw/tldraw-mcp-directory
 ```
+
+### Antigravity desktop
+
+Add this to `~/.gemini/config/mcp_config.json`:
+
+```json
+{ "mcpServers": { "tldraw": { "serverUrl": "https://mcp.tldraw.com/mcp" } } }
+```
+
+Then open Customizations, go to Installed, and authenticate tldraw.
 
 ### VS Code
 

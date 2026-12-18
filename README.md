@@ -55,21 +55,6 @@ Powers panel → Add Custom Power → Import from GitHub → `https://github.com
 { "mcpServers": { "tldraw": { "type": "http", "url": "https://mcp.tldraw.com/mcp" } } }
 ```
 
-## Layout
-
-The repo root is the plugin. Every host reads its own manifest from the root, and all of them share `skills/` and the endpoint.
-
-| File | Read by |
-|---|---|
-| `plugin.json`, `mcp.json` | [Agent Plugins](https://agent-plugins.org) 1.0 standard: ChatGPT/Codex, Cursor, GitHub Copilot (CLI and VS Code), Kiro |
-| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code and the Claude directory (the repo is its own marketplace, `source: "./"`). Copilot also reads this marketplace file |
-| `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`, `.mcp.json` | Codex and ChatGPT (the repo is its own marketplace) |
-| `.cursor-plugin/plugin.json` | Cursor (also reads `plugin.json`; adds logo, skills and MCP paths) |
-| `.antigravity-plugin/plugin.json`, `mcp_config.json` | Google Antigravity. Its manifest lives in `.antigravity-plugin/`, but its MCP config must sit at the root |
-| `server.json` | [MCP Registry](https://registry.modelcontextprotocol.io) (`com.tldraw/boards`), which feeds VS Code's gallery |
-| `skills/tldraw/SKILL.md` | Every host that supports Agent Skills |
-| `assets/logo.svg` | Cursor, Antigravity, directory listings |
-
 ## Legal
 
 [MIT](LICENSE) · [Privacy policy](https://www.tldraw.com/privacy.html)

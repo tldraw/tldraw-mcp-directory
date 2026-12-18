@@ -70,6 +70,11 @@ The repo root is the plugin. Every host reads its own manifest from the root, an
 | `skills/tldraw/SKILL.md` | Every host that supports Agent Skills |
 | `assets/logo.svg` | Cursor, Antigravity, directory listings |
 
-## Legal
+## Support and legal
 
-[MIT](LICENSE) · [Privacy policy](https://www.tldraw.com/privacy.html)
+Use these URLs in every host's listing. Set them in the manifest where the host has a field for them (`.codex-plugin/plugin.json` does), and in the host's submission form otherwise.
+
+- Support: https://tldraw.notion.site/support
+- Terms of service: https://tldraw.notion.site/terms-of-service
+- Privacy policy: https://www.tldraw.com/privacy.html
+- License: [MIT](LICENSE)
